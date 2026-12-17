@@ -1,0 +1,24 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# hardhat
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+contracts/deployments/localhost.json
+
+# circuit build intermediates (final artifacts are copied to web/public/zk and server/zk)
+circuits/build/
+circuits/ptau/
+
+# server data
+server/data/
+
+.DS_Store

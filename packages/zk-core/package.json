@@ -1,0 +1,17 @@
+{
+  "name": "@zkgate/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared Poseidon commitments, Merkle tree and constants used by the circuits, server and web app.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "poseidon-lite": "^0.3.0"
+  }
+}

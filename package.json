@@ -1,0 +1,27 @@
+{
+  "name": "zkp-security-clearance-gate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Privacy-preserving access control with Circom/Groth16 zero-knowledge proofs, Solidity and a React frontend.",
+  "workspaces": [
+    "packages/zk-core",
+    "circuits",
+    "contracts",
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "circuits:build": "npm run build -w @zkgate/circuits",
+    "chain": "npm run node -w @zkgate/contracts",
+    "deploy:local": "npm run deploy:local -w @zkgate/contracts",
+    "seed": "npm run seed -w @zkgate/server",
+    "server": "npm run dev -w @zkgate/server",
+    "web": "npm run dev -w @zkgate/web",
+    "test": "npm run test -w @zkgate/core && npm run test -w @zkgate/circuits && npm run test -w @zkgate/contracts && npm run test -w @zkgate/server && npm run test -w @zkgate/web",
+    "e2e": "node scripts/e2e.mjs"
+  }
+}
