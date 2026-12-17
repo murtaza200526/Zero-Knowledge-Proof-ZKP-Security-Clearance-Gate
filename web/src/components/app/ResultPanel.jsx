@@ -14,26 +14,30 @@ export function ResultPanel({ entry, onRetry, onShowLog, explorerUrl }) {
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="space-y-6">
       <div
         className={cx(
-          'relative overflow-hidden rounded-2xl border p-7',
-          granted ? 'border-ok-500/25 bg-[linear-gradient(160deg,rgb(34_197_94/0.13),rgb(14_21_41/0.6)_60%)]' : 'border-bad-500/25 bg-[linear-gradient(160deg,rgb(239_68_68/0.12),rgb(14_21_41/0.6)_60%)]',
+          'relative overflow-hidden rounded-[var(--radius-card)] p-7',
+          granted ? 'bg-ok-700 text-white' : 'border border-line bg-white',
         )}
       >
         <div className="flex items-start gap-4">
-          <div className={cx('grid size-12 shrink-0 place-items-center rounded-2xl', granted ? 'bg-ok-500/15 text-ok-400' : 'bg-bad-500/15 text-bad-400')}>
+          <div className={cx('grid size-12 shrink-0 place-items-center rounded-full', granted ? 'bg-white/15 text-white' : 'bg-bad-500/10 text-bad-400')}>
             <Icon className="size-6" />
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone={granted ? 'ok' : 'bad'} dot>{granted ? 'Verification successful' : entry.result === 'refused' ? 'Requirement not met' : 'Verification unsuccessful'}</Badge>
-              <span className="text-[12.5px] text-fg-subtle">{entry.gateName}</span>
+              {granted ? (
+                <span className="rounded-[4px] bg-white/15 px-2 py-0.5 text-[12px] font-semibold text-white">Verification successful</span>
+              ) : (
+                <Badge tone="bad">{entry.result === 'refused' ? 'Requirement not met' : 'Verification unsuccessful'}</Badge>
+              )}
+              <span className={cx('text-[13px]', granted ? 'text-white/80' : 'text-fg-subtle')}>{entry.gateName}</span>
             </div>
-            <h2 className="mt-3 text-[28px] font-semibold leading-tight">{granted ? 'Access granted' : 'Access denied'}</h2>
-            <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-fg-muted">{entry.explanation}</p>
+            <h2 className={cx('mt-3 text-[34px] leading-tight', granted && 'text-white')}>{granted ? 'Access granted' : 'Access denied'}</h2>
+            <p className={cx('mt-2 max-w-xl text-[15px] leading-relaxed', granted ? 'text-white/90' : 'text-fg-muted')}>{entry.explanation}</p>
           </div>
         </div>
       </div>
 
-      <dl className="panel divide-y divide-white/[0.06]">
+      <dl className="panel divide-y divide-line">
         <Row label="Verification time">{formatWhen(entry.at)}</Row>
         <Row label="Method">
           {entry.route === 'clearance' ? 'Security clearance' : 'Group membership'} · <span className="font-mono text-[12.5px]">{entry.claim}</span>

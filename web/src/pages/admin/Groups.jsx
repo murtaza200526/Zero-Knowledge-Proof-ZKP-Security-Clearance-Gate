@@ -42,14 +42,14 @@ export function Groups() {
         <div className="panel overflow-hidden">
           <table className="w-full text-left text-[13.5px]">
             <thead className="text-[12px] text-fg-subtle">
-              <tr className="border-b border-white/[0.06]">
+              <tr className="border-b border-line">
                 <th className="px-5 py-3 font-medium">Id</th>
                 <th className="px-5 py-3 font-medium">Name</th>
                 <th className="px-5 py-3 font-medium">Slug</th>
                 <th className="px-5 py-3 text-right font-medium">Active members</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-line">
               {q.data.groups.map((g) => (
                 <tr key={g.id}>
                   <td className="px-5 py-3.5 font-mono text-fg-muted">{g.id}</td>

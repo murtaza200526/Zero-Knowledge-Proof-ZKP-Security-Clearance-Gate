@@ -21,13 +21,13 @@ export function AccessLog() {
         <div className="panel overflow-x-auto">
           <table className="w-full min-w-[820px] text-left text-[13.5px]">
             <thead className="text-[12px] text-fg-subtle">
-              <tr className="border-b border-white/[0.06]">
+              <tr className="border-b border-line">
                 {['Time', 'Claim', 'One-time code', 'Result', 'Transaction', 'Via'].map((h) => <th key={h} className="px-5 py-3 font-medium">{h}</th>)}
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-line">
               {q.data.entries.map((e) => (
-                <tr key={e.id} className="transition-colors hover:bg-white/[0.015]">
+                <tr key={e.id} className="transition-colors hover:bg-tint">
                   <td className="whitespace-nowrap px-5 py-3.5 text-fg-muted">{formatWhen(e.createdAt)}</td>
                   <td className="px-5 py-3.5 font-mono text-[12.5px]">{e.claim}</td>
                   <td className="px-5 py-3.5">{e.nullifierHash ? <Hash value={e.nullifierHash} /> : <span className="text-fg-subtle">—</span>}</td>

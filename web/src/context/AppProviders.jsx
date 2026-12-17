@@ -171,7 +171,7 @@ function VaultProvider({ children }) {
 
   const addCredential = useCallback(
     async (label) => {
-      const cred = newCredential(label);
+      const cred = await newCredential(label);
       await persist([cred, ...credentials]);
       return cred;
     },

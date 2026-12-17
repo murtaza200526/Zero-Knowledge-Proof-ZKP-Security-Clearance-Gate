@@ -55,22 +55,22 @@ export function Members() {
         </div>
       ) : (
         <div className="panel overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
+          <div className="flex items-center gap-2 border-b border-line px-4 py-3">
             <Search className="size-4 text-fg-subtle" />
             <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter by commitment, level or group" className="w-full bg-transparent text-[13.5px] placeholder:text-fg-subtle focus:outline-none" />
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-[13.5px]">
               <thead className="text-[12px] text-fg-subtle">
-                <tr className="border-b border-white/[0.06]">
+                <tr className="border-b border-line">
                   {['Commitment', 'Level', 'Group', 'Expires', 'Status', ''].map((h) => (
                     <th key={h} className="px-5 py-3 font-medium">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-line">
                 {rows.map((m) => (
-                  <tr key={m.id} className="transition-colors hover:bg-white/[0.015]">
+                  <tr key={m.id} className="transition-colors hover:bg-tint">
                     <td className="px-5 py-3.5"><Hash value={m.commitment} /></td>
                     <td className="px-5 py-3.5">Level {m.level}</td>
                     <td className="px-5 py-3.5">{m.groupName}</td>

@@ -20,7 +20,7 @@ export function WalletButton({ size = 'sm', className }) {
     );
   }
   return (
-    <span className={cx('inline-flex h-8 items-center gap-2 rounded-[9px] border border-white/[0.09] bg-white/[0.03] px-3 font-mono text-[12px] text-fg', className)}>
+    <span className={cx('inline-flex h-8 items-center gap-2 rounded-[9px] border border-line-strong bg-tint px-3 font-mono text-[12px] text-fg', className)}>
       <span className="size-1.5 rounded-full bg-ok-400 shadow-[0_0_8px_rgb(74_222_128/0.8)]" />
       {shortAddress(wallet.address)}
     </span>

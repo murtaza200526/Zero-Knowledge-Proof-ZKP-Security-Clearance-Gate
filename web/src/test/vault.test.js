@@ -5,14 +5,14 @@ import { newCredential, openVault, sealVault, vaultExists, VaultLockedError } fr
 describe('credential vault', () => {
   beforeEach(() => localStorage.clear());
 
-  it('creates credentials whose commitment matches their secret', () => {
-    const c = newCredential('Test');
+  it('creates credentials whose commitment matches their secret', async () => {
+    const c = await newCredential('Test');
     expect(c.commitment).toBe(toHex(identityCommitment(c.secret)));
     expect(c.issued).toBeNull();
   });
 
   it('encrypts at rest and never stores the secret in plain text', async () => {
-    const c = newCredential('Test');
+    const c = await newCredential('Test');
     await sealVault({ credentials: [c] }, 'correct horse battery');
     expect(vaultExists()).toBe(true);
     const raw = localStorage.getItem('zkgate.vault.v1');

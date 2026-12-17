@@ -313,11 +313,11 @@ function RadioCard({ selected, onSelect, disabled, children }) {
         'flex w-full items-start gap-4 rounded-xl border p-5 text-left transition-all duration-200',
         selected
           ? 'border-violet-500/60 bg-violet-500/[0.07] shadow-[0_0_0_3px_rgb(139_108_255/0.12)]'
-          : 'border-white/[0.08] bg-white/[0.015] hover:border-white/[0.16] hover:bg-white/[0.03]',
-        disabled && 'cursor-not-allowed opacity-50 hover:border-white/[0.08] hover:bg-white/[0.015]',
+          : 'border-line bg-white hover:border-line-strong',
+        disabled && 'cursor-not-allowed opacity-50 hover:border-line',
       )}
     >
-      <span className={cx('mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-full border-2 transition-colors', selected ? 'border-violet-400' : 'border-white/20')}>
+      <span className={cx('mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-full border-2 transition-colors', selected ? 'border-violet-400' : 'border-line-strong')}>
         {selected && <span className="size-2 rounded-full bg-violet-400" />}
       </span>
       <span className="min-w-0 flex-1">{children}</span>
@@ -339,7 +339,7 @@ function ClaimStep({ gates, gate, setGateId, route, setRoute, groups, onNext, on
             <button
               key={g.id}
               onClick={() => setGateId(g.id)}
-              className={cx('rounded-lg border px-3 py-1.5 text-[13px]', g.id === gate.id ? 'border-violet-500/50 bg-violet-500/10 text-fg' : 'border-white/10 text-fg-muted hover:text-fg')}
+              className={cx('rounded-lg border px-3 py-1.5 text-[13px]', g.id === gate.id ? 'border-violet-500/50 bg-violet-500/10 text-fg' : 'border-line-strong text-fg-muted hover:text-fg')}
             >
               {g.name}
             </button>
@@ -420,7 +420,7 @@ function CredentialStep({ gate, route, groups, credId, setCredId, mode, setMode,
                 role="radio"
                 aria-checked={mode === key}
                 onClick={() => setMode(key)}
-                className={cx('rounded-lg border p-3.5 text-left transition-colors', mode === key ? 'border-violet-500/50 bg-violet-500/[0.06]' : 'border-white/[0.08] hover:border-white/[0.15]')}
+                className={cx('rounded-lg border p-3.5 text-left transition-colors', mode === key ? 'border-violet-500/50 bg-violet-500/[0.06]' : 'border-line hover:border-line-strong')}
               >
                 <span className="flex items-center gap-2 text-[13.5px] font-medium">
                   <Icon className="size-3.5 text-violet-400" /> {title}
@@ -429,7 +429,7 @@ function CredentialStep({ gate, route, groups, credId, setCredId, mode, setMode,
               </button>
             ))}
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4 text-[13px]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-[13px]">
             <span className="text-fg-muted">
               Pass holder: {wallet.address ? <span className="font-mono text-fg">{shortAddress(wallet.address)}</span> : <span className="text-warn-400">no wallet connected</span>}
             </span>
@@ -460,14 +460,14 @@ function ProofStep({ stages, failure, onRetry, onBack }) {
   const pct = failure ? (doneCount / STAGES.length) * 100 : Math.max(6, ((doneCount + 0.5) / STAGES.length) * 100);
   return (
     <div className="space-y-6">
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+      <div className="h-1.5 overflow-hidden rounded-full bg-tint-strong">
         <motion.div
-          className={cx('h-full rounded-full', failure ? 'bg-bad-500' : 'bg-[linear-gradient(90deg,var(--color-violet-500),var(--color-azure-500))]')}
+          className={cx('h-full rounded-full', failure ? 'bg-bad-500' : 'bg-violet-500')}
           animate={{ width: `${Math.min(pct, 100)}%` }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
         />
       </div>
-      <ol className="panel divide-y divide-white/[0.06]">
+      <ol className="panel divide-y divide-line">
         {STAGES.map(([key, label]) => {
           const s = stages[key]?.state ?? 'pending';
           return (
@@ -478,7 +478,7 @@ function ProofStep({ stages, failure, onRetry, onBack }) {
                   s === 'done' && 'bg-ok-500/15 text-ok-400',
                   s === 'failed' && 'bg-bad-500/15 text-bad-400',
                   s === 'active' && 'text-violet-400',
-                  s === 'pending' && 'ring-1 ring-white/12 text-fg-subtle',
+                  s === 'pending' && 'ring-1 ring-line-strong text-fg-subtle',
                 )}
               >
                 {s === 'done' ? <Check className="size-3.5" strokeWidth={3} /> : s === 'failed' ? <X className="size-3.5" strokeWidth={3} /> : s === 'active' ? <Spinner className="size-5" /> : null}
@@ -517,7 +517,7 @@ function RefusedPanel({ credential, gate, route, groups, text, onRetry }) {
       <p className="max-w-xl text-[15.5px] leading-relaxed text-fg-muted">
         {text} <span className="text-fg">No proof was sent, so the gate doesn’t know you tried.</span>
       </p>
-      <dl className="panel divide-y divide-white/[0.06]">
+      <dl className="panel divide-y divide-line">
         <div className="flex justify-between px-5 py-3.5 text-[14px]">
           <dt className="text-fg-muted">The gate needs</dt>
           <dd className="font-medium">{needs}</dd>
@@ -567,7 +567,7 @@ function LogPreview({ state, onClose }) {
 
 function LogField({ k, v }) {
   return (
-    <div className="rounded-lg border border-white/[0.06] bg-ink-950/50 px-3 py-2.5">
+    <div className="rounded-lg border border-line bg-ink-950/50 px-3 py-2.5">
       <dt className="text-[11px] uppercase tracking-[0.08em] text-fg-subtle">{k}</dt>
       <dd className="mt-1 text-fg">{v}</dd>
     </div>

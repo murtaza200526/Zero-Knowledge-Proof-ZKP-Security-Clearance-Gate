@@ -4,7 +4,6 @@
 // stored only as AES-GCM ciphertext, under a key derived from the member's
 // passphrase with PBKDF2-SHA-256. The decrypted vault exists only in memory.
 
-import { identityCommitment, randomFieldElement, toHex } from '@zkgate/core';
 
 const STORAGE_KEY = 'zkgate.vault.v1';
 const PBKDF2_ITERATIONS = 310_000;
@@ -62,7 +61,8 @@ export function destroyVault(storage = localStorage) {
 }
 
 /** A brand-new credential: a fresh secret and its commitment. Nothing is issued yet. */
-export function newCredential(label) {
+export async function newCredential(label) {
+  const { identityCommitment, randomFieldElement, toHex } = await import('@zkgate/core');
   const secret = randomFieldElement();
   return {
     id: crypto.randomUUID(),

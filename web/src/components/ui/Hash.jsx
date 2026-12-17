@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import { shortHex } from '@zkgate/core';
+import { shortHex } from '../../lib/format.js';
 import { cx } from './cx.js';
 
 /** Monospace hash with a copy button. Shows a shortened value, copies the full one. */
@@ -24,7 +24,7 @@ export function Hash({ value, head = 4, tail = 4, copy = true, full = false, cla
         <button
           type="button"
           onClick={onCopy}
-          className="rounded p-0.5 text-fg-subtle transition-colors hover:bg-white/[0.06] hover:text-fg"
+          className="rounded p-0.5 text-fg-subtle transition-colors hover:bg-tint-strong hover:text-fg"
           aria-label={copied ? 'Copied' : 'Copy full value'}
         >
           {copied ? <Check className="size-3.5 text-ok-400" /> : <Copy className="size-3.5" />}

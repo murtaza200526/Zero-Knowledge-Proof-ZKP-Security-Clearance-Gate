@@ -62,7 +62,7 @@ export function AdminOverview() {
             <h2 className="flex items-center gap-2 text-[16px] font-semibold"><Blocks className="size-4 text-violet-400" /> Smart contract</h2>
             <Badge tone={d.contract.paused ? 'warn' : 'ok'} dot>{d.contract.paused ? 'Paused' : 'Live'}</Badge>
           </div>
-          <dl className="mt-3 divide-y divide-white/[0.06] border-t border-white/[0.06] text-[13.5px]">
+          <dl className="mt-3 divide-y divide-line border-t border-line text-[13.5px]">
             <Row k="Address"><Hash value={d.contract.address} /></Row>
             <Row k="Network">{d.contract.network} · chain {d.contract.chainId}</Row>
             <Row k="Current root"><Hash value={d.contract.currentRoot} /></Row>
@@ -78,7 +78,7 @@ export function AdminOverview() {
             <h2 className="flex items-center gap-2 text-[16px] font-semibold"><Activity className="size-4 text-violet-400" /> Gates</h2>
             <Link to="/admin/policies" className="text-[12.5px] text-violet-400 hover:underline">Edit policies</Link>
           </div>
-          <ul className="mt-3 divide-y divide-white/[0.06] border-t border-white/[0.06]">
+          <ul className="mt-3 divide-y divide-line border-t border-line">
             {d.gates.map((g) => (
               <li key={g.id} className="px-5 py-4">
                 <div className="flex items-center justify-between">

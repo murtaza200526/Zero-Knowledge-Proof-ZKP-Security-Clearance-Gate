@@ -1,4 +1,10 @@
-export { shortHex } from '@zkgate/core';
+/** 0x1234…cdef. Accepts hex strings or bigints. */
+export function shortHex(value, head = 4, tail = 4) {
+  if (value === undefined || value === null || value === '') return '';
+  const hex = typeof value === 'string' && value.startsWith('0x') ? value : '0x' + BigInt(value).toString(16).padStart(64, '0');
+  if (hex.length <= 2 + head + tail) return hex;
+  return `${hex.slice(0, 2 + head)}…${hex.slice(-tail)}`;
+}
 
 const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const dateTimeFmt = new Intl.DateTimeFormat('en-GB', {

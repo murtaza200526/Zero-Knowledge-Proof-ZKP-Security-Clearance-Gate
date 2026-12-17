@@ -2,7 +2,7 @@ export function EmptyState({ icon: Icon, title, children, action }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
       {Icon && (
-        <div className="mb-4 grid size-11 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-fg-muted">
+        <div className="mb-4 grid size-11 place-items-center rounded-xl border border-line bg-tint text-fg-muted">
           <Icon className="size-5" strokeWidth={1.75} aria-hidden />
         </div>
       )}

@@ -70,10 +70,10 @@ export function RootPublish() {
         <div className="panel mt-6 p-6">
           <h2 className="text-[16px] font-semibold">Changes since the last publish</h2>
           <div className="mt-4 flex flex-wrap gap-3 text-[13.5px]">
-            <span className="inline-flex items-center gap-2 rounded-lg border border-white/[0.07] px-3 py-2"><UserPlus className="size-4 text-ok-400" /> {d.pending.added} added</span>
-            <span className="inline-flex items-center gap-2 rounded-lg border border-white/[0.07] px-3 py-2"><UserMinus className="size-4 text-bad-400" /> {d.pending.revoked} revoked</span>
+            <span className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2"><UserPlus className="size-4 text-ok-400" /> {d.pending.added} added</span>
+            <span className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2"><UserMinus className="size-4 text-bad-400" /> {d.pending.revoked} revoked</span>
           </div>
-          <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-xl border border-white/[0.07] p-4">
+          <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-xl border border-line p-4">
             <input type="checkbox" className="mt-1 size-4 accent-violet-500" checked={expire} onChange={(e) => setExpirePrevious(e.target.checked)} />
             <span>
               <span className="text-[14px] font-medium">Close the grace window immediately</span>

@@ -19,5 +19,8 @@ export function useAsync(loader, deps = [], { enabled = true } = {}) {
   useEffect(() => {
     run();
   }, [run]);
-  return { ...state, reload: run };
+  // When a loader becomes enabled, report "loading" on that first render rather
+  // than "idle", so callers never see a non-loading state without data.
+  const status = enabled && state.status === 'idle' ? 'loading' : state.status;
+  return { ...state, status, reload: run };
 }

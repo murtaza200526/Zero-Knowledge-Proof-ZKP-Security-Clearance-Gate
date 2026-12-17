@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '../brand/Logo.jsx';
@@ -12,33 +12,26 @@ const LINKS = [
 ];
 
 export function SiteNav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   return (
     <header
       className={cx(
         'sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300',
-        scrolled || open ? 'border-b border-white/[0.06] bg-ink-900/80 backdrop-blur-xl' : 'border-b border-transparent',
+        'border-b border-line bg-white',
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Main">
+      <nav className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5" aria-label="Main">
         <Logo />
         <div className="hidden items-center gap-1 md:flex">
           {LINKS.map(([label, href]) => (
-            <a key={href} href={href} className="rounded-lg px-3 py-2 text-[13.5px] text-fg-muted transition-colors hover:text-fg">
+            <a key={href} href={href} className="px-3 py-2 text-[15px] text-fg-muted transition-colors hover:text-fg">
               {label}
             </a>
           ))}
         </div>
         <div className="hidden items-center gap-2 md:flex">
-          <Link to="/admin" className="rounded-lg px-3 py-2 text-[13.5px] text-fg-muted transition-colors hover:text-fg">
+          <Link to="/admin" className="px-3 py-2 text-[15px] font-semibold text-violet-500 hover:text-violet-600">
             Issuer console
           </Link>
           <Button to="/app" size="sm">Verify access</Button>
@@ -48,7 +41,7 @@ export function SiteNav() {
         </button>
       </nav>
       {open && (
-        <div className="border-t border-white/[0.06] px-5 pb-5 pt-2 md:hidden">
+        <div className="border-t border-line px-5 pb-5 pt-2 md:hidden">
           {LINKS.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)} className="block rounded-lg px-2 py-2.5 text-[15px] text-fg-muted hover:text-fg">
               {label}

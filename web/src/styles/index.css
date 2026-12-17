@@ -1,53 +1,64 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
 
 /* ------------------------------------------------------------------ */
-/* Design tokens                                                       */
+/* Design tokens: light, flat, one blue accent (after the prototype)   */
+/* Token names are kept from the first theme so components need no     */
+/* renaming: "ink" = surfaces, "violet"/"azure" = the brand blue.       */
 /* ------------------------------------------------------------------ */
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter Variable', 'IBM Plex Sans', ui-sans-serif, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Surfaces: near-black to deep navy */
-  --color-ink-950: #04060d;
-  --color-ink-900: #060914;
-  --color-ink-850: #0a0f1f;
-  --color-ink-800: #0e1529;
-  --color-ink-750: #131b33;
-  --color-ink-700: #19223f;
+  /* Surfaces */
+  --color-ink-950: #f7f9fc; /* wells, inputs */
+  --color-ink-900: #edf0f5; /* page */
+  --color-ink-850: #ffffff; /* panels */
+  --color-ink-800: #ffffff;
+  --color-ink-750: #f3f5f9;
+  --color-ink-700: #e3e7ee;
+
+  /* Lines and tints (replace the translucent-white overlays of the dark theme) */
+  --color-line: #dde2ea;
+  --color-line-strong: #c5cdd9;
+  --color-tint: #f5f7fa;
+  --color-tint-strong: #eaeef4;
 
   /* Text */
-  --color-fg: #e8ebf7;
-  --color-fg-muted: #9aa3c0;
-  --color-fg-subtle: #6b7493;
+  --color-fg: #111b2e;
+  --color-fg-muted: #4d5a70;
+  --color-fg-subtle: #6e7a8e;
+  --color-redact: #13203a;
 
-  /* Accents */
-  --color-violet-400: #a48bff;
-  --color-violet-500: #8b6cff;
-  --color-violet-600: #7050f0;
-  --color-azure-400: #6aa8ff;
-  --color-azure-500: #3d8bff;
-  --color-azure-600: #2a6ee8;
-  --color-signal-400: #5eead4;
+  /* Brand blue */
+  --color-violet-400: #2443d6;
+  --color-violet-500: #2443d6;
+  --color-violet-600: #1b35b5;
+  --color-azure-400: #2443d6;
+  --color-azure-500: #2443d6;
+  --color-azure-600: #1b35b5;
+  --color-signal-400: #2443d6;
 
   /* States */
-  --color-ok-400: #4ade80;
-  --color-ok-500: #22c55e;
-  --color-bad-400: #f87171;
-  --color-bad-500: #ef4444;
-  --color-warn-400: #fbbf24;
+  --color-ok-400: #0b6b46;
+  --color-ok-500: #0e7a50;
+  --color-ok-700: #0c6b47;
+  --color-bad-400: #b42318;
+  --color-bad-500: #c4321f;
+  --color-warn-400: #8a5a00;
 
-  --radius-card: 14px;
+  --radius-card: 8px;
 
-  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.7);
-  --shadow-glow: 0 0 0 1px rgb(139 108 255 / 0.35), 0 8px 30px -10px rgb(110 90 255 / 0.55);
+  --shadow-card: 0 1px 2px rgb(17 27 46 / 0.04);
+  --shadow-glow: 0 0 0 1px var(--color-violet-500);
 
   --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
-  --animate-dash: dash 2.8s linear infinite;
-  --animate-scan: scan 5s ease-in-out infinite;
 }
 
 @keyframes pulse-soft {
@@ -60,64 +71,39 @@
   }
 }
 
-@keyframes dash {
-  to {
-    stroke-dashoffset: -40;
-  }
-}
-
-@keyframes scan {
-  0%,
-  100% {
-    transform: translateY(-10%);
-    opacity: 0;
-  }
-  20%,
-  80% {
-    opacity: 1;
-  }
-  50% {
-    transform: translateY(110%);
-  }
-}
-
 /* ------------------------------------------------------------------ */
 /* Base                                                                */
 /* ------------------------------------------------------------------ */
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     background: var(--color-ink-900);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
   }
 
   body {
     @apply font-sans text-fg min-h-dvh;
-    background:
-      radial-gradient(1200px 600px at 85% -10%, rgb(61 139 255 / 0.07), transparent 60%),
-      radial-gradient(900px 500px at -10% 10%, rgb(139 108 255 / 0.08), transparent 60%),
-      var(--color-ink-900);
-    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    background: var(--color-ink-900);
   }
 
   ::selection {
-    background: rgb(139 108 255 / 0.35);
-    color: white;
+    background: rgb(36 67 214 / 0.18);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-azure-400);
+    outline: 2px solid var(--color-violet-500);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display tracking-tight text-fg;
+    @apply font-display text-fg;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -129,12 +115,11 @@
   kbd,
   .mono {
     @apply font-mono;
-    font-feature-settings: 'zero', 'calt' 0;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+    scrollbar-color: var(--color-line-strong) transparent;
   }
 }
 
@@ -142,66 +127,46 @@
 /* Components                                                          */
 /* ------------------------------------------------------------------ */
 @layer components {
-  /* Hairline card: one subtle border, inner top highlight, soft shadow. */
   .panel {
-    @apply relative rounded-[var(--radius-card)] border border-white/[0.07] bg-ink-850/80;
+    @apply relative rounded-[var(--radius-card)] border border-line bg-white;
     box-shadow: var(--shadow-card);
   }
 
   .panel-raised {
-    @apply relative rounded-[var(--radius-card)] border border-white/[0.08];
-    background: linear-gradient(180deg, rgb(25 34 63 / 0.75), rgb(14 21 41 / 0.85));
+    @apply relative rounded-[var(--radius-card)] border border-line bg-white;
     box-shadow: var(--shadow-card);
   }
 
-  /* Gradient border used sparingly for the one focal element per screen. */
+  /* The one focal element per screen: the prototype's selected-card style. */
   .panel-focus {
-    @apply relative rounded-[var(--radius-card)] bg-ink-850;
-    box-shadow: var(--shadow-card);
-  }
-  .panel-focus::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(140deg, rgb(139 108 255 / 0.7), rgb(61 139 255 / 0.25) 40%, rgb(255 255 255 / 0.06) 70%);
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+    @apply relative rounded-[var(--radius-card)] border-[1.5px] border-violet-500 bg-[#f3f5fe];
   }
 
   .eyebrow {
-    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-violet-400;
+    @apply text-[14px] font-semibold text-violet-500;
   }
 
+  /* Kept for compatibility: plain brand text, no gradient. */
   .text-gradient {
-    background: linear-gradient(100deg, #f1f0ff 10%, #b7a6ff 45%, #7fb2ff 85%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-violet-500);
   }
 
   .hairline {
-    @apply h-px w-full;
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.09), transparent);
+    @apply h-px w-full bg-line;
   }
 
+  /* Solid redaction bars, as in the prototype. */
   .redacted {
-    @apply inline-block h-3.5 rounded-[3px];
-    background: repeating-linear-gradient(-45deg, rgb(154 163 192 / 0.28) 0 4px, rgb(154 163 192 / 0.16) 4px 8px);
+    @apply inline-block h-3.5 rounded-[1px] bg-redact;
   }
 
   .input {
-    @apply w-full rounded-[10px] border border-white/[0.09] bg-ink-950/60 px-3.5 py-2.5 text-sm text-fg placeholder:text-fg-subtle transition-colors;
-    @apply hover:border-white/[0.14] focus:border-violet-500/70 focus:outline-none focus:ring-4 focus:ring-violet-500/15;
+    @apply w-full rounded-[6px] border border-line-strong bg-white px-3.5 py-2.5 text-sm text-fg placeholder:text-fg-subtle transition-colors;
+    @apply hover:border-fg-subtle focus:border-violet-500 focus:outline-none focus:ring-3 focus:ring-violet-500/15;
   }
 
   .kbd {
-    @apply rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[11px] text-fg-muted;
+    @apply rounded border border-line bg-tint px-1.5 py-0.5 font-mono text-[11px] text-fg-muted;
   }
 }
 
@@ -211,13 +176,13 @@
 @layer utilities {
   .bg-grid {
     background-image:
-      linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+      linear-gradient(rgb(17 27 46 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(17 27 46 / 0.045) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 
   .bg-dots {
-    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    background-image: radial-gradient(rgb(17 27 46 / 0.08) 1px, transparent 1px);
     background-size: 22px 22px;
   }
 
@@ -230,6 +195,107 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Proof-path animation (see components/brand/ProofPath.jsx)           */
+/* CSS only: opacity, transform and stroke-dashoffset, which the       */
+/* compositor handles without layout. Paused when off-screen or when   */
+/* the tab is hidden, and disabled for reduced motion.                 */
+/* ------------------------------------------------------------------ */
+.pp {
+  --pp-cycle: 7s;
+}
+.pp[data-paused='true'] * {
+  animation-play-state: paused !important;
+}
+.pp-edge-live {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: pp-draw var(--pp-cycle) ease-in-out infinite;
+}
+.pp-node-live {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pp-node var(--pp-cycle) ease-out infinite;
+}
+.pp-leaf-secret {
+  animation: pp-secret var(--pp-cycle) ease-in-out infinite;
+}
+.pp-out {
+  opacity: 0;
+  animation: pp-out var(--pp-cycle) ease-out infinite;
+}
+.pp-scan {
+  transform-box: fill-box;
+  animation: pp-scan var(--pp-cycle) ease-in-out infinite;
+}
+
+@keyframes pp-draw {
+  0%,
+  12% {
+    stroke-dashoffset: 60;
+  }
+  24%,
+  86% {
+    stroke-dashoffset: 0;
+  }
+  96%,
+  100% {
+    stroke-dashoffset: 60;
+  }
+}
+@keyframes pp-node {
+  0%,
+  10% {
+    fill: #fff;
+    stroke: var(--color-line-strong);
+  }
+  20%,
+  88% {
+    fill: var(--color-violet-500);
+    stroke: var(--color-violet-500);
+  }
+  100% {
+    fill: #fff;
+    stroke: var(--color-line-strong);
+  }
+}
+@keyframes pp-secret {
+  0%,
+  6% {
+    opacity: 0.15;
+  }
+  14%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+@keyframes pp-out {
+  0%,
+  46% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  54%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pp-scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -237,5 +303,20 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+  /* Show the finished state of the proof animation instead of the first frame. */
+  .pp-edge-live {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
+  .pp-node-live {
+    fill: var(--color-violet-500);
+    stroke: var(--color-violet-500);
+    animation: none !important;
+  }
+  .pp-out,
+  .pp-leaf-secret {
+    opacity: 1;
+    animation: none !important;
   }
 }

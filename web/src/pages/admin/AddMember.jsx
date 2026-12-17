@@ -75,7 +75,7 @@ export function AddMember() {
                   onClick={() => setLevel(n)}
                   className={cx(
                     'h-11 w-14 rounded-[10px] border font-display text-[15px] font-semibold transition-all',
-                    level === n ? 'border-transparent bg-[linear-gradient(135deg,var(--color-violet-500),var(--color-azure-500))] text-white shadow-glow' : 'border-white/[0.1] text-fg-muted hover:border-white/[0.2] hover:text-fg',
+                    level === n ? 'border-violet-500 bg-violet-500 text-white' : 'border-line-strong text-fg-muted hover:border-line-strong hover:text-fg',
                   )}
                 >
                   {n}
@@ -102,7 +102,7 @@ export function AddMember() {
 
         <aside className="panel self-start p-5">
           <h3 className="text-[14px] font-semibold">What gets published</h3>
-          <dl className="mt-3 divide-y divide-white/[0.06] text-[13px]">
+          <dl className="mt-3 divide-y divide-line text-[13px]">
             <div className="flex items-center justify-between py-2.5">
               <dt className="text-fg-muted">Current list root</dt>
               <dd>{root.data ? <Hash value={root.data.onChain.root} copy={false} /> : '—'}</dd>

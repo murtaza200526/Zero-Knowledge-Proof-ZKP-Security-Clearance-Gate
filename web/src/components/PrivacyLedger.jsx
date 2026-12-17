@@ -14,7 +14,7 @@ export function PrivacyLedger({ privateItems, publicItems = [], sent = false, em
         <EyeOff className="size-4 text-violet-400" aria-hidden />
         <h3 className="text-[14px] font-semibold">Stays on your device</h3>
       </div>
-      <dl className="mt-3 divide-y divide-white/[0.06]">
+      <dl className="mt-3 divide-y divide-line">
         {privateItems.map((item) => (
           <div key={item} className="flex items-center justify-between py-2.5 text-[13px]">
             <dt className="text-fg-muted">{item}</dt>
@@ -33,7 +33,7 @@ export function PrivacyLedger({ privateItems, publicItems = [], sent = false, em
       {publicItems.length === 0 ? (
         <p className="mt-3 text-[13px] leading-relaxed text-fg-subtle">{emptyText}</p>
       ) : (
-        <dl className="mt-3 divide-y divide-white/[0.06]">
+        <dl className="mt-3 divide-y divide-line">
           <AnimatePresence initial={false}>
             {publicItems.map(({ label, value, hash }) => (
               <motion.div

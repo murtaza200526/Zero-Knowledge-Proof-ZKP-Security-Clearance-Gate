@@ -108,7 +108,7 @@ function FreshCredential({ credential, onDone }) {
           'Once they publish the new member list, open this page and press “Check status”.',
         ].map((t, i) => (
           <li key={t} className="flex gap-3">
-            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white/[0.06] font-mono text-[11px] text-fg">{i + 1}</span>
+            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-tint-strong font-mono text-[11px] text-fg">{i + 1}</span>
             {t}
           </li>
         ))}
@@ -193,7 +193,7 @@ function CredentialCard({ credential: c, groups, online }) {
         </div>
         <Badge tone={st.tone} dot>{st.label}</Badge>
       </div>
-      <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/[0.06] bg-ink-950/50 px-3 py-2.5 text-[12.5px] text-fg-muted">
+      <div className="mt-4 flex items-center gap-2 rounded-lg border border-line bg-ink-950/50 px-3 py-2.5 text-[12.5px] text-fg-muted">
         Commitment <Hash value={c.commitment} head={10} tail={8} />
       </div>
       {message && <Notice tone={message.tone} className="mt-4">{message.text}</Notice>}

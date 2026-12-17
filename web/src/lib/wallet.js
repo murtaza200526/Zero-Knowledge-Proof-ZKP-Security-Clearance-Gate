@@ -1,5 +1,6 @@
 // MetaMask / EIP-1193 helpers built on ethers v6.
-import { BrowserProvider, Contract, getAddress } from 'ethers';
+// ethers is loaded on first wallet use so it stays out of the initial bundle.
+const loadEthers = () => import('ethers');
 import { GATE_ABI } from './contract.js';
 
 export class WalletError extends Error {
@@ -19,13 +20,15 @@ function explain(err) {
   return new WalletError('wallet', err?.shortMessage ?? err?.message ?? 'The wallet reported an error.');
 }
 
-export function getProvider() {
+export async function getProvider() {
   if (!hasInjectedWallet()) throw new WalletError('no-wallet', 'No browser wallet found. Install MetaMask to continue.');
+  const { BrowserProvider } = await loadEthers();
   return new BrowserProvider(window.ethereum, 'any');
 }
 
 export async function connectWallet() {
-  const provider = getProvider();
+  const provider = await getProvider();
+  const { getAddress } = await loadEthers();
   try {
     const accounts = await provider.send('eth_requestAccounts', []);
     if (!accounts?.length) throw new WalletError('no-account', 'The wallet did not share an account.');
@@ -38,7 +41,8 @@ export async function connectWallet() {
 
 export async function readWalletState() {
   if (!hasInjectedWallet()) return null;
-  const provider = getProvider();
+  const provider = await getProvider();
+  const { getAddress } = await loadEthers();
   const accounts = await provider.send('eth_accounts', []);
   if (!accounts?.length) return null;
   const network = await provider.getNetwork();
@@ -65,7 +69,7 @@ export async function switchNetwork({ chainId, rpcUrl, name }) {
 
 export async function signMessage(message) {
   try {
-    const signer = await getProvider().getSigner();
+    const signer = await (await getProvider()).getSigner();
     return await signer.signMessage(message);
   } catch (err) {
     throw explain(err);
@@ -73,8 +77,8 @@ export async function signMessage(message) {
 }
 
 export async function gateContract(address) {
-  const signer = await getProvider().getSigner();
-  return new Contract(address, GATE_ABI, signer);
+  const [{ Contract }, provider] = await Promise.all([loadEthers(), getProvider()]);
+  return new Contract(address, GATE_ABI, await provider.getSigner());
 }
 
 export { explain as explainWalletError };

@@ -17,7 +17,8 @@ import {
 } from 'lucide-react';
 import { SiteNav } from '../../components/layout/SiteNav.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
-import { ProofVisual } from '../../components/brand/ProofVisual.jsx';
+import { Link } from 'react-router';
+import { ProofPath } from '../../components/brand/ProofPath.jsx';
 import { Button, SectionHeading, cx } from '../../components/ui/index.js';
 
 const fadeUp = {
@@ -48,53 +49,35 @@ export function Landing() {
 
 function Hero() {
   return (
-    <section className="relative">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-grid mask-fade-b opacity-70" aria-hidden />
-      <div className="pointer-events-none absolute left-1/2 top-24 h-72 w-[720px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-[120px]" aria-hidden />
-
-      <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:pt-24">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-3xl">
-          <a
-            href="#how-it-works"
-            className="group inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.03] py-1 pl-1 pr-3 text-[12.5px] text-fg-muted transition-colors hover:border-white/[0.16]"
-          >
-            <span className="rounded-full bg-violet-500/15 px-2 py-0.5 font-mono text-[10.5px] font-medium text-violet-400">GROTH16</span>
-            Zero-knowledge access control
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </a>
-          <h1 className="mt-6 text-[42px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-[60px] lg:text-[68px]">
-            Prove your clearance.
-            <br />
-            <span className="text-gradient">Keep your identity.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-fg-muted">
-            Clearance Gate lets people prove they hold the right security level or belong to an approved team without revealing
-            their name, staff number or exact level. The proof is built in your browser and checked by a smart contract.
+    <section className="relative border-b border-line bg-ink-900">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 sm:pt-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <p className="eyebrow text-[17px]">Operations Archive</p>
+          <h1 className="mt-4 text-[40px] leading-[1.05] sm:text-[54px]">Prove your clearance without giving your name</h1>
+          <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-fg-muted">
+            Your browser proves that you meet the requirement. Your name, staff number and exact level never leave this device. A
+            smart contract checks the proof.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button to="/app" size="lg" iconRight={ArrowRight}>
-              Verify access
-            </Button>
-            <Button href="#how-it-works" size="lg" variant="secondary">
-              Explore how it works
-            </Button>
-          </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-fg-subtle">
-            {['Proofs built on your device', 'Verified by a Solidity contract', 'No identity stored by the gate'].map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <ShieldCheck className="size-3.5 text-violet-400" /> {t}
+          <p className="mt-8 text-[14px] font-semibold text-fg">Opens with either</p>
+          <ul className="mt-2.5 max-w-md space-y-2.5">
+            {['Level 3 clearance or above', 'Membership of Incident Response'].map((t) => (
+              <li key={t} className="rounded-[6px] border border-line bg-white px-4 py-3 text-[14.5px] text-fg">
+                {t}
               </li>
             ))}
           </ul>
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button to="/app/verify" size="lg">
+              Start proof
+            </Button>
+            <Link to="/app/credentials" className="text-[15px] font-semibold text-violet-500 hover:text-violet-600">
+              Create a credential
+            </Link>
+          </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 lg:mt-20"
-        >
-          <ProofVisual />
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.1 }} className="panel p-4 sm:p-6">
+          <ProofPath />
         </motion.div>
       </div>
     </section>
@@ -133,7 +116,7 @@ const FEATURES = [
 
 function Features() {
   return (
-    <section className="relative border-t border-white/[0.05]">
+    <section className="relative border-t border-line">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <motion.div {...fadeUp} className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading eyebrow="Why it exists" title="Access control that doesn’t collect identities">
@@ -141,10 +124,10 @@ function Features() {
             answer only the second, so a breach of the gate leaks nothing about the people who used it.
           </SectionHeading>
         </motion.div>
-        <ul className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
+        <ul className="divide-y divide-line border-y border-line">
           {FEATURES.map(({ icon: Icon, title, body }, i) => (
             <motion.li key={title} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.05 }} className="group flex gap-5 py-7">
-              <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-violet-400 transition-colors group-hover:border-violet-500/30 group-hover:bg-violet-500/[0.07]">
+              <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-tint text-violet-400 transition-colors group-hover:border-violet-500/30 group-hover:bg-violet-500/[0.07]">
                 <Icon className="size-[18px]" strokeWidth={1.8} />
               </div>
               <div>
@@ -190,20 +173,20 @@ const STEPS = [
 
 function HowItWorks() {
   return (
-    <section id="how-it-works" className="scroll-mt-20 border-t border-white/[0.05] bg-ink-950/40">
+    <section id="how-it-works" className="scroll-mt-20 border-t border-line bg-ink-950/40">
       <div className="mx-auto max-w-6xl px-5 py-24">
         <motion.div {...fadeUp}>
           <SectionHeading eyebrow="How it works" title="From secret key to open gate in four steps">
             Each step moves as little information as possible. The tag under each step shows exactly what leaves your device.
           </SectionHeading>
         </motion.div>
-        <ol className="relative mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.06] md:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-tint-strong md:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <motion.li key={s.n} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.07 }} className="flex flex-col bg-ink-850 p-6">
               <span className="font-mono text-[12px] text-violet-400">{s.n}</span>
               <h3 className="mt-5 text-[17px] font-semibold">{s.title}</h3>
               <p className="mt-2 flex-1 text-[14px] leading-relaxed text-fg-muted">{s.body}</p>
-              <p className="mt-6 inline-flex w-fit items-center gap-1.5 rounded-md border border-white/[0.07] bg-ink-950/60 px-2 py-1 font-mono text-[11px] text-fg-subtle">
+              <p className="mt-6 inline-flex w-fit items-center gap-1.5 rounded-md border border-line bg-ink-950/60 px-2 py-1 font-mono text-[11px] text-fg-subtle">
                 <span className="size-1 rounded-full bg-azure-400" />
                 {s.moves}
               </p>
@@ -237,7 +220,7 @@ function Routes() {
     },
   ];
   return (
-    <section className="border-t border-white/[0.05]">
+    <section className="border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-24">
         <motion.div {...fadeUp}>
           <SectionHeading eyebrow="Two routes" title="One gate, two ways to prove you belong">
@@ -252,7 +235,7 @@ function Routes() {
                 <span className="inline-flex items-center gap-2 text-[13px] font-medium text-fg-muted">
                   <Icon className="size-4 text-violet-400" /> {tag}
                 </span>
-                <code className="rounded-md bg-white/[0.04] px-2 py-1 text-[11.5px] text-azure-400">{code}</code>
+                <code className="rounded-md bg-tint-strong px-2 py-1 text-[11.5px] text-azure-400">{code}</code>
               </div>
               <p className="mt-6 font-display text-[22px] font-semibold tracking-tight">“{title}”</p>
               <dl className="mt-6 space-y-3 text-[14px]">
@@ -286,7 +269,7 @@ const PRIVACY_ROWS = [
 
 function Privacy() {
   return (
-    <section id="privacy" className="scroll-mt-20 border-t border-white/[0.05] bg-ink-950/40">
+    <section id="privacy" className="scroll-mt-20 border-t border-line bg-ink-950/40">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <motion.div {...fadeUp}>
           <SectionHeading eyebrow="Privacy model" title="What the gate can and cannot learn">
@@ -312,15 +295,15 @@ function Privacy() {
         <motion.div {...fadeUp} className="panel overflow-hidden">
           <table className="w-full text-left text-[14px]">
             <thead>
-              <tr className="border-b border-white/[0.07] text-[12px] uppercase tracking-[0.1em] text-fg-subtle">
+              <tr className="border-b border-line text-[12px] uppercase tracking-[0.1em] text-fg-subtle">
                 <th className="px-5 py-4 font-medium">Information</th>
                 <th className="px-5 py-4 font-medium">Badge or login</th>
                 <th className="px-5 py-4 font-medium text-violet-400">Clearance Gate</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-line">
               {PRIVACY_ROWS.map(([info, old, zk]) => (
-                <tr key={info} className="transition-colors hover:bg-white/[0.015]">
+                <tr key={info} className="transition-colors hover:bg-tint">
                   <td className="px-5 py-3.5 text-fg">{info}</td>
                   <td className="px-5 py-3.5 text-fg-subtle">{old}</td>
                   <td className="px-5 py-3.5">
@@ -355,7 +338,7 @@ const STACK = [
 
 function Technology() {
   return (
-    <section id="technology" className="scroll-mt-20 border-t border-white/[0.05]">
+    <section id="technology" className="scroll-mt-20 border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-24">
         <motion.div {...fadeUp}>
           <SectionHeading eyebrow="Technology" title="Real cryptography, end to end">
@@ -363,12 +346,12 @@ function Technology() {
             circuit’s own verification key.
           </SectionHeading>
         </motion.div>
-        <motion.dl {...fadeUp} className="mt-12 grid overflow-hidden rounded-2xl border border-white/[0.07] sm:grid-cols-2">
+        <motion.dl {...fadeUp} className="mt-12 grid overflow-hidden rounded-2xl border border-line sm:grid-cols-2">
           {STACK.map(([k, v, d], i) => (
             <div
               key={k}
               className={cx(
-                'flex gap-5 border-white/[0.06] p-5 transition-colors hover:bg-white/[0.015]',
+                'flex gap-5 border-line p-5 transition-colors hover:bg-tint',
                 i < STACK.length - (STACK.length % 2 === 0 ? 2 : 1) && 'border-b',
                 i % 2 === 0 && 'sm:border-r',
               )}
@@ -418,12 +401,12 @@ const FAQS = [
 function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="faq" className="scroll-mt-20 border-t border-white/[0.05] bg-ink-950/40">
+    <section id="faq" className="scroll-mt-20 border-t border-line bg-ink-950/40">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <motion.div {...fadeUp}>
           <SectionHeading eyebrow="FAQ" title="Questions people ask first" />
         </motion.div>
-        <div className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
+        <div className="divide-y divide-line border-y border-line">
           {FAQS.map(([q, a], i) => {
             const isOpen = open === i;
             return (
@@ -452,10 +435,9 @@ function Faq() {
 
 function ClosingCta() {
   return (
-    <section className="border-t border-white/[0.05]">
+    <section className="border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-24">
         <motion.div {...fadeUp} className="panel-focus relative overflow-hidden px-8 py-14 sm:px-14">
-          <div className="pointer-events-none absolute -right-20 -top-24 size-80 rounded-full bg-azure-500/15 blur-[90px]" aria-hidden />
           <div className="pointer-events-none absolute inset-0 bg-grid opacity-40 mask-radial" aria-hidden />
           <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-xl">

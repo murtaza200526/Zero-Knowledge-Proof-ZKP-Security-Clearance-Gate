@@ -106,7 +106,7 @@ function UnlockVault({ compact }) {
           Unlock
         </Button>
       </form>
-      <div className="mt-5 border-t border-white/[0.06] pt-4 text-[13px] text-fg-subtle">
+      <div className="mt-5 border-t border-line pt-4 text-[13px] text-fg-subtle">
         {confirmReset ? (
           <div className="space-y-3">
             <p className="text-fg-muted">This deletes every credential in this browser. You will need new credentials issued. This cannot be undone.</p>

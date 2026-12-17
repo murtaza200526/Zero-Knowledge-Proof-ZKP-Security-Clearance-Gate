@@ -3,7 +3,7 @@ import { Logo } from '../brand/Logo.jsx';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/[0.06]">
+    <footer className="border-t border-line">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo />
@@ -20,7 +20,7 @@ export function SiteFooter() {
           </p>
         </div>
       </div>
-      <div className="border-t border-white/[0.05]">
+      <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-[12.5px] text-fg-subtle">
           <p>© {new Date().getFullYear()} Clearance Gate</p>
           <p className="font-mono">circom · groth16 · solidity · bn254</p>

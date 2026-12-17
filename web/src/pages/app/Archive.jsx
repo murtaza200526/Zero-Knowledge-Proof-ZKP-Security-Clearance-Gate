@@ -46,7 +46,7 @@ export function Archive() {
       </PageHeader>
       <div className="panel p-7">
         <div className="flex items-start gap-4">
-          <div className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-violet-400">
+          <div className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-tint text-violet-400">
             <LockKeyhole className="size-5" />
           </div>
           <div className="min-w-0 flex-1">

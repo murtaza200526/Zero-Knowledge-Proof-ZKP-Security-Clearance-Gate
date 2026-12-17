@@ -1,19 +1,19 @@
-import { Outlet } from 'react-router';
-import { ArrowLeft, Building2, FileClock, GitBranch, LayoutGrid, LogOut, SlidersHorizontal, UserPlus, Users } from 'lucide-react';
-import { ShellFrame, ServiceStatus } from './AppShell.jsx';
+import { Link, Outlet } from 'react-router';
+import { LogOut } from 'lucide-react';
+import { ShellFrame } from './AppShell.jsx';
 import { WalletButton } from '../WalletButton.jsx';
 import { useAdmin } from '../../context/AppProviders.jsx';
 import { Badge, Button } from '../ui/index.js';
 import { AdminLogin } from '../../pages/admin/AdminLogin.jsx';
 
 const NAV = [
-  { to: '/admin', label: 'Overview', icon: LayoutGrid, end: true },
-  { to: '/admin/members', label: 'Members', icon: Users, end: true },
-  { to: '/admin/members/new', label: 'Add member', icon: UserPlus },
-  { to: '/admin/root', label: 'Member list root', icon: GitBranch },
-  { to: '/admin/policies', label: 'Access policies', icon: SlidersHorizontal },
-  { to: '/admin/groups', label: 'Groups', icon: Building2 },
-  { to: '/admin/log', label: 'Access log', icon: FileClock },
+  { to: '/admin', label: 'Overview', end: true },
+  { to: '/admin/members', label: 'Members', end: true },
+  { to: '/admin/members/new', label: 'Add member' },
+  { to: '/admin/root', label: 'List root' },
+  { to: '/admin/policies', label: 'Policies' },
+  { to: '/admin/groups', label: 'Groups' },
+  { to: '/admin/log', label: 'Access log' },
 ];
 
 export function AdminShell() {
@@ -22,16 +22,11 @@ export function AdminShell() {
     <ShellFrame
       nav={NAV}
       badge={<Badge tone="violet">Issuer</Badge>}
-      sidebarFooter={
-        <div className="space-y-2">
-          <Button to="/app" variant="ghost" size="sm" icon={ArrowLeft} className="w-full justify-start">
-            Back to the gate
-          </Button>
-          <ServiceStatus />
-        </div>
-      }
       topRight={
         <>
+          <Link to="/app" className="hidden whitespace-nowrap text-[15px] font-semibold text-violet-500 hover:text-violet-600 md:inline">
+            Back to the gate
+          </Link>
           <WalletButton />
           {session && (
             <Button variant="ghost" size="sm" icon={LogOut} onClick={signOut}>

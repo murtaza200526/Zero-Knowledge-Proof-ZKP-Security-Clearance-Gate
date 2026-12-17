@@ -35,7 +35,7 @@ export function AdminLogin() {
         <h1 className="mt-3 text-[32px] font-semibold leading-tight">Sign in with an issuer wallet</h1>
         <p className="mt-4 text-[15px] leading-relaxed text-fg-muted">
           The console manages the member list, access policies and the gate contract. Only wallets that hold the
-          <code className="mx-1 rounded bg-white/[0.05] px-1.5 py-0.5 text-[12.5px] text-violet-400">ISSUER_ROLE</code>
+          <code className="mx-1 rounded bg-tint-strong px-1.5 py-0.5 text-[12.5px] text-violet-400">ISSUER_ROLE</code>
           or admin role <em>on the contract</em> can sign in; the server checks the chain, not a password list.
         </p>
         <ul className="mt-6 space-y-3 text-[14px] text-fg-muted">

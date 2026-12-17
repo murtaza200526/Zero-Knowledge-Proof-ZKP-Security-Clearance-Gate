@@ -83,7 +83,7 @@ function StatusRow() {
 
   let treeTile;
   if (status !== 'ready') treeTile = { value: 'Unavailable', tone: 'bad', action: <span className="text-fg-subtle">Service offline</span> };
-  else if (tree.status === 'loading') treeTile = { value: <Spinner className="size-4 text-fg-subtle" />, tone: 'neutral' };
+  else if (tree.status === 'loading' || (!tree.data && !tree.error)) treeTile = { value: <Spinner className="size-4 text-fg-subtle" />, tone: 'neutral' };
   else if (tree.error) treeTile = { value: 'Unavailable', tone: 'bad', action: <span className="text-fg-subtle">{tree.error.message}</span> };
   else treeTile = { value: `${tree.data.memberCount} members`, tone: tree.data.inSync ? 'ok' : 'warn', action: tree.data.root ? <Hash value={tree.data.root} copy={false} className="!text-[11.5px] text-fg-subtle" /> : null };
 
@@ -157,12 +157,12 @@ function MethodPicker({ gate, groups }) {
             className={cx(
               'group relative rounded-xl border p-5 transition-all duration-200',
               enabled
-                ? 'border-white/[0.08] bg-white/[0.02] hover:-translate-y-0.5 hover:border-violet-500/40 hover:bg-violet-500/[0.04] hover:shadow-[0_12px_30px_-18px_rgb(139_108_255/0.6)]'
-                : 'pointer-events-none border-white/[0.05] opacity-50',
+                ? 'border-line bg-tint hover:-translate-y-0.5 hover:border-violet-500/40 hover:bg-violet-500/[0.04] hover:shadow-[0_12px_30px_-18px_rgb(139_108_255/0.6)]'
+                : 'pointer-events-none border-line opacity-50',
             )}
           >
             <div className="flex items-center justify-between">
-              <div className="grid size-9 place-items-center rounded-lg border border-white/[0.08] bg-ink-950/50 text-violet-400">
+              <div className="grid size-9 place-items-center rounded-lg border border-line bg-ink-950/50 text-violet-400">
                 <Icon className="size-4" />
               </div>
               <ArrowUpRight className="size-4 text-fg-subtle transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-400" />
@@ -216,12 +216,12 @@ function RecentActivity() {
           Each proof you build and its result will appear here.
         </EmptyState>
       ) : (
-        <ul className="mt-4 divide-y divide-white/[0.05] border-t border-white/[0.06]">
+        <ul className="mt-4 divide-y divide-line border-t border-line">
           {history.slice(0, 8).map((h) => {
             const [tone, label] = RESULT_BADGE[h.result] ?? RESULT_BADGE.error;
             return (
               <li key={h.id}>
-                <Link to={`/app/activity/${h.id}`} className="grid grid-cols-[1fr_auto] items-center gap-4 px-6 py-3.5 transition-colors hover:bg-white/[0.02] sm:grid-cols-[140px_1fr_auto_auto]">
+                <Link to={`/app/activity/${h.id}`} className="grid grid-cols-[1fr_auto] items-center gap-4 px-6 py-3.5 transition-colors hover:bg-tint sm:grid-cols-[140px_1fr_auto_auto]">
                   <span className="text-[13px] text-fg-muted">{formatWhen(h.at)}</span>
                   <span className="hidden font-mono text-[12.5px] text-fg sm:block">{h.claim}</span>
                   <span className="hidden sm:block">{h.txHash ? <Hash value={h.txHash} copy={false} className="!text-[12px] text-fg-subtle" /> : <span className="text-[12px] text-fg-subtle">Not submitted</span>}</span>
@@ -302,7 +302,7 @@ function CredentialSummary({ groups }) {
           {vault.credentials.slice(0, 4).map((c) => {
             const st = credentialStatus(c);
             return (
-              <li key={c.id} className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.015] px-3 py-2.5">
+              <li key={c.id} className="flex items-center justify-between gap-3 rounded-lg border border-line bg-tint px-3 py-2.5">
                 <div className="min-w-0">
                   <p className="truncate text-[13.5px] font-medium">{c.issued ? `Level ${c.issued.level}, ${groupName(groups, c.issued.groupId)}` : c.label}</p>
                   <Hash value={c.commitment} copy={false} className="!text-[11.5px] text-fg-subtle" />
