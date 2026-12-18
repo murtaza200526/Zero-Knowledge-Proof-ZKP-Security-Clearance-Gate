@@ -21,6 +21,7 @@ export function AdminShell() {
   return (
     <ShellFrame
       nav={NAV}
+      stackTabs
       badge={<Badge tone="violet">Issuer</Badge>}
       topRight={
         <>

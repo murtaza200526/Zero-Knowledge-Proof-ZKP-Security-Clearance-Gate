@@ -48,7 +48,7 @@ export function ServiceStatus() {
   };
   const [dot, label] = map[status] ?? map.loading;
   return (
-    <span className="hidden items-center gap-2 text-[12.5px] text-fg-muted xl:inline-flex" title={config?.network ? `${config.network.name} · chain ${config.chainId}` : undefined}>
+    <span className="hidden items-center gap-2 whitespace-nowrap text-[12.5px] text-fg-muted xl:inline-flex" title={config?.network ? `${config.network.name} · chain ${config.chainId}` : undefined}>
       <span className={cx('size-2 rounded-full', dot)} />
       {label}
       {config?.network && <span className="text-fg-subtle">· {config.network.name}</span>}
@@ -56,7 +56,8 @@ export function ServiceStatus() {
   );
 }
 
-export function ShellFrame({ nav, topRight, badge, children }) {
+// `stackTabs` keeps the tabs on their own row at every width, for navs too long to share the header.
+export function ShellFrame({ nav, topRight, badge, stackTabs = false, children }) {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-30 border-b border-line bg-white">
@@ -65,13 +66,13 @@ export function ShellFrame({ nav, topRight, badge, children }) {
             <Logo />
             {badge}
           </div>
-          <Tabs items={nav} className="hidden xl:flex" />
+          {!stackTabs && <Tabs items={nav} className="hidden xl:flex" />}
           <div className="ml-auto flex items-center gap-4">
             <ServiceStatus />
             {topRight}
           </div>
         </div>
-        <Tabs items={nav} className="h-12 border-t border-line px-5 lg:px-10 xl:hidden" />
+        <Tabs items={nav} className={cx('mx-auto h-12 max-w-[1400px] px-5 lg:px-10', !stackTabs && 'xl:hidden')} />
       </header>
       <ServiceBanner />
       <main className="mx-auto w-full max-w-[1400px] flex-1 px-5 py-10 lg:px-10 lg:py-12">{children}</main>
