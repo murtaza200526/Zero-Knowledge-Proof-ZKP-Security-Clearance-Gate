@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { cx } from '../ui/cx.js';
 
 // The gate mark: a navy arch with the blue "key" at its threshold.
 export function LogoMark({ className = 'size-7' }) {
@@ -10,11 +11,12 @@ export function LogoMark({ className = 'size-7' }) {
   );
 }
 
+// `compact` drops the wordmark on phones, where the header has no room for it.
 export function Logo({ to = '/', compact = false }) {
   return (
     <Link to={to} className="inline-flex items-center gap-2.5" aria-label="Clearance Gate home">
       <LogoMark />
-      {!compact && <span className="whitespace-nowrap font-display text-[19px] font-semibold tracking-[-0.02em] text-fg">Clearance Gate</span>}
+      <span className={cx('whitespace-nowrap font-display text-[19px] font-semibold tracking-[-0.02em] text-fg', compact && 'hidden sm:inline')}>Clearance Gate</span>
     </Link>
   );
 }

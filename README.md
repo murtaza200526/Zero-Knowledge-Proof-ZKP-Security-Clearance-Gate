@@ -70,9 +70,10 @@ npm run web
 Open <http://localhost:5173>. You need MetaMask (or another injected wallet)
 connected to `http://127.0.0.1:8545`, chain id 31337.
 
-- **Issuer console** (`/admin`): import Hardhat account #0 into MetaMask. It is
-  the deployer and holds the admin and issuer roles. Its private key is printed by
-  `npm run chain` and is **public**; use it only on the local chain.
+- **Issuer console** (`/admin`): give your own MetaMask address access on the local
+  chain with `npm run issuer:add -- 0xYourAddress` (the public address, never a
+  private key). It grants the issuer and admin roles and 10 test ETH, and is saved in
+  the git-ignored `contracts/.env` so `deploy:local` repeats it after a restart.
 - **Member**: on `/app/credentials` create a vault and a credential, copy the
   commitment, add it in the console, publish the root, then go to `/app/verify`.
 
@@ -91,7 +92,7 @@ npm test
 | circuits | 8 | real proofs; low level, wrong group, expired, forged path, wrong secret, tampered signals |
 | contracts | 21 | real proofs on-chain; replay, front-running, stale epoch, unknown root, pause, revocation, no private data in events |
 | server | 12 | headers, CORS, validation, wallet sign-in, roles, forged proof, replay, archive access, rate limits |
-| web | 5 | formatting, vault encryption |
+| web | 9 | formatting, vault encryption, backup and restore |
 
 With the stack running, `npm run e2e` runs 19 end-to-end checks against the
 live chain and API, including both submission paths and revocation.
@@ -101,6 +102,7 @@ live chain and API, including both submission paths and revocation.
 - A multi-party trusted-setup ceremony (required before real use).
 - Testnet deployment. A Sepolia network is configured in `contracts/hardhat.config.js`
   but has not been deployed or tested.
-- Credential backup or recovery: clearing browser storage loses the secret.
+- Recovery without a backup: members can save an encrypted backup file, but a lost
+  passphrase, or cleared browser data with no backup, means a new credential.
 - Durable admin audit trail beyond the server log, and key management for the relayer
   beyond an environment variable.

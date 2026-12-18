@@ -67,7 +67,6 @@ export function AdminLogin() {
             {error.message}
           </Notice>
         )}
-        {wallet.error && <Notice tone="bad" className="mt-4">{wallet.error.message}</Notice>}
       </div>
     </div>
   );

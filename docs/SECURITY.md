@@ -30,7 +30,10 @@ Wallet sign-in uses single-use 5-minute nonces with role or pass checks against
 the chain. Sessions use short-lived JWTs held in memory by the front end.
 
 The browser vault encrypts secrets with AES-GCM using a PBKDF2-SHA256 key
-(310,000 iterations) and locks after 15 minutes idle.
+(310,000 iterations) and locks after 15 minutes idle. A backup file holds that same
+ciphertext, so it is only as strong as the passphrase. On restore the file is treated
+as untrusted: its shape and iteration count are checked, and nothing is saved unless
+it decrypts and authenticates.
 
 ## Known limitations
 

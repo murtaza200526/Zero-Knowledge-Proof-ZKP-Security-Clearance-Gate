@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../lib/api.js';
 import { connectWallet, hasInjectedWallet, readWalletState, switchNetwork } from '../lib/wallet.js';
-import { destroyVault, newCredential, openVault, sealVault, vaultExists } from '../lib/vault.js';
+import { destroyVault, newCredential, openVault, restoreBackup, sealVault, vaultExists } from '../lib/vault.js';
 
 // ---------------------------------------------------------------------------
 // Service config (/api/config)
@@ -78,7 +78,10 @@ function WalletProvider({ children }) {
     }
   }, []);
 
-  const disconnect = useCallback(() => setWallet({ address: null, chainId: null }), []);
+  const clearError = useCallback(() => {
+    setError(null);
+    setStatus('idle');
+  }, []);
 
   const expectedChainId = config?.chainId ?? null;
   const wrongNetwork = !!wallet.address && expectedChainId !== null && wallet.chainId !== expectedChainId;
@@ -99,12 +102,12 @@ function WalletProvider({ children }) {
       status,
       error,
       connect,
-      disconnect,
+      clearError,
       wrongNetwork,
       fixNetwork,
       available: hasInjectedWallet(),
     }),
-    [wallet, status, error, connect, disconnect, wrongNetwork, fixNetwork],
+    [wallet, status, error, connect, clearError, wrongNetwork, fixNetwork],
   );
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
 }
@@ -169,6 +172,17 @@ function VaultProvider({ children }) {
     [touch],
   );
 
+  const restore = useCallback(
+    async (text, passphrase) => {
+      const data = await restoreBackup(text, passphrase);
+      passRef.current = passphrase;
+      setCredentials(data.credentials);
+      setState('unlocked');
+      touch();
+    },
+    [touch],
+  );
+
   const addCredential = useCallback(
     async (label) => {
       const cred = await newCredential(label);
@@ -193,8 +207,8 @@ function VaultProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ state, credentials, create, unlock, lock, reset, addCredential, updateCredential, removeCredential }),
-    [state, credentials, create, unlock, lock, reset, addCredential, updateCredential, removeCredential],
+    () => ({ state, credentials, create, restore, unlock, lock, reset, addCredential, updateCredential, removeCredential }),
+    [state, credentials, create, restore, unlock, lock, reset, addCredential, updateCredential, removeCredential],
   );
   return <VaultContext.Provider value={value}>{children}</VaultContext.Provider>;
 }

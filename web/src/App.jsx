@@ -2,6 +2,8 @@ import { Suspense, lazy, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import { Landing } from './pages/landing/Landing.jsx';
 import { NotFound } from './pages/NotFound.jsx';
+import { ErrorBoundary } from './components/ErrorBoundary.jsx';
+import { titleFor } from './lib/titles.js';
 
 // The member app and issuer console load on demand; the landing page doesn't pay for them.
 const page = (loader, name) => lazy(() => loader().then((m) => ({ default: m[name] })));
@@ -24,8 +26,11 @@ function PageLoading() {
   return <div className="min-h-dvh bg-ink-900" aria-busy="true" />;
 }
 
-function ScrollToTop() {
+function RouteEffects() {
   const { pathname, hash } = useLocation();
+  useEffect(() => {
+    document.title = titleFor(pathname);
+  }, [pathname]);
   useEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
@@ -37,9 +42,10 @@ function ScrollToTop() {
 }
 
 export function App() {
+  const { pathname } = useLocation();
   return (
-    <>
-      <ScrollToTop />
+    <ErrorBoundary resetKey={pathname}>
+      <RouteEffects />
       <Suspense fallback={<PageLoading />}>
         <Routes>
           <Route path="/" element={<Landing />} />
@@ -62,6 +68,6 @@ export function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-    </>
+    </ErrorBoundary>
   );
 }

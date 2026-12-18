@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Copy, KeyRound, Lock, Plus, RefreshCw, Send, Trash2, Check } from 'lucide-react';
+import { Copy, Download, KeyRound, Lock, Plus, RefreshCw, Send, Trash2, Check } from 'lucide-react';
 import { useServiceConfig, useVault } from '../../context/AppProviders.jsx';
 import { PageHeader } from '../../components/layout/PageHeader.jsx';
 import { PrivacyLedger } from '../../components/PrivacyLedger.jsx';
@@ -9,6 +9,7 @@ import { credentialStatus, groupName } from '../../components/app/credentialStat
 import { Badge, Button, EmptyState, Field, Hash, Notice } from '../../components/ui/index.js';
 import { api } from '../../lib/api.js';
 import { formatDate, formatWhen } from '../../lib/format.js';
+import { exportBackup } from '../../lib/vault.js';
 
 export function Credentials() {
   const vault = useVault();
@@ -23,6 +24,7 @@ export function Credentials() {
           vault.state === 'unlocked' && !fresh ? (
             <>
               <Button variant="ghost" icon={Lock} onClick={vault.lock}>Lock</Button>
+              {vault.credentials.length > 0 && <Button variant="secondary" icon={Download} onClick={downloadBackup}>Back up</Button>}
               <NewCredentialButton onCreated={setFresh} />
             </>
           ) : null
@@ -63,6 +65,16 @@ export function Credentials() {
   );
 }
 
+/** Saves the encrypted vault as a file. The passphrase is still needed to open it. */
+function downloadBackup() {
+  const url = URL.createObjectURL(new Blob([exportBackup()], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `clearance-gate-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function NewCredentialButton({ onCreated, size = 'md' }) {
   const vault = useVault();
   const [busy, setBusy] = useState(false);
@@ -90,8 +102,15 @@ function NewCredentialButton({ onCreated, size = 'md' }) {
 
 function FreshCredential({ credential, onDone }) {
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const copy = async () => {
-    await navigator.clipboard.writeText(credential.commitment).catch(() => {});
+    try {
+      await navigator.clipboard.writeText(credential.commitment);
+    } catch {
+      setCopyFailed(true); // clipboard blocked: the full value is on screen to select by hand
+      return;
+    }
+    setCopyFailed(false);
     setCopied(true);
     setTimeout(() => setCopied(false), 1600);
   };
@@ -113,7 +132,10 @@ function FreshCredential({ credential, onDone }) {
           </li>
         ))}
       </ol>
-      <Notice tone="warn">If you clear this browser’s data you’ll need to create a new credential. There is no copy of the secret key anywhere else.</Notice>
+      <Notice tone="warn" action={<Button size="sm" variant="secondary" icon={Download} onClick={downloadBackup}>Back up</Button>}>
+        The secret key exists only in this browser. Save a backup file so that clearing your browser data doesn’t lose it. The file is encrypted with your passphrase.
+      </Notice>
+      {copyFailed && <Notice tone="bad">Your browser blocked copying. Select the commitment above and copy it yourself.</Notice>}
       <div className="flex flex-wrap gap-3">
         <Button icon={copied ? Check : Copy} onClick={copy}>{copied ? 'Copied' : 'Copy commitment'}</Button>
         <Button variant="ghost" onClick={onDone}>Done</Button>

@@ -14,6 +14,7 @@ const NAV = [
   { to: '/admin/policies', label: 'Policies' },
   { to: '/admin/groups', label: 'Groups' },
   { to: '/admin/log', label: 'Access log' },
+  { to: '/app', label: 'Back to the gate', phoneOnly: true },
 ];
 
 export function AdminShell() {

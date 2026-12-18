@@ -75,7 +75,6 @@ export function Archive() {
           )}
           {noPass && <Button variant="secondary" icon={ScanFace} to="/app/verify">Verify access</Button>}
         </div>
-        {wallet.error && <Notice tone="bad" className="mt-4">{wallet.error.message}</Notice>}
       </div>
     </div>
   );

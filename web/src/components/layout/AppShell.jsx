@@ -1,8 +1,9 @@
-import { NavLink, Outlet } from 'react-router';
-import { Link } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { Logo } from '../brand/Logo.jsx';
 import { ServiceBanner } from '../ServiceBanner.jsx';
 import { WalletButton } from '../WalletButton.jsx';
+import { WalletErrorBanner } from '../WalletErrorBanner.jsx';
 import { useServiceConfig } from '../../context/AppProviders.jsx';
 import { cx } from '../ui/index.js';
 
@@ -11,13 +12,22 @@ const NAV = [
   { to: '/app/verify', label: 'Verify access' },
   { to: '/app/credentials', label: 'Credentials' },
   { to: '/app/archive', label: 'Operations Archive' },
+  { to: '/admin', label: 'Issuer console', phoneOnly: true },
 ];
 
 /** Text tabs with the prototype's blue underline on the active one. */
 function Tabs({ items, className }) {
+  const nav = useRef(null);
+  const { pathname } = useLocation();
+  // On narrow screens the row scrolls sideways: keep the current tab in view.
+  useEffect(() => {
+    const row = nav.current;
+    const active = row?.querySelector('[aria-current=page]');
+    if (active) row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+  }, [pathname]);
   return (
-    <nav className={cx('flex items-stretch gap-7 overflow-x-auto', className)} aria-label="Sections">
-      {items.map(({ to, label, end }) => (
+    <nav ref={nav} className={cx('relative flex items-stretch gap-7 overflow-x-auto', className)} aria-label="Sections">
+      {items.map(({ to, label, end, phoneOnly }) => (
         <NavLink
           key={to}
           to={to}
@@ -25,6 +35,7 @@ function Tabs({ items, className }) {
           className={({ isActive }) =>
             cx(
               'relative flex shrink-0 items-center whitespace-nowrap text-[15px] transition-colors',
+              phoneOnly && 'md:hidden',
               isActive ? 'font-semibold text-fg after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-violet-500' : 'text-fg-muted hover:text-fg',
             )
           }
@@ -61,9 +72,9 @@ export function ShellFrame({ nav, topRight, badge, stackTabs = false, children }
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-30 border-b border-line bg-white">
-        <div className="mx-auto flex h-[72px] max-w-[1400px] items-stretch gap-10 px-5 lg:px-10">
+        <div className="mx-auto flex h-[72px] max-w-[1400px] items-stretch gap-4 px-5 sm:gap-10 lg:px-10">
           <div className="flex items-center gap-3">
-            <Logo />
+            <Logo compact={!!badge} />
             {badge}
           </div>
           {!stackTabs && <Tabs items={nav} className="hidden xl:flex" />}
@@ -75,6 +86,7 @@ export function ShellFrame({ nav, topRight, badge, stackTabs = false, children }
         <Tabs items={nav} className={cx('mx-auto h-12 max-w-[1400px] px-5 lg:px-10', !stackTabs && 'xl:hidden')} />
       </header>
       <ServiceBanner />
+      <WalletErrorBanner />
       <main className="mx-auto w-full max-w-[1400px] flex-1 px-5 py-10 lg:px-10 lg:py-12">{children}</main>
     </div>
   );

@@ -3,6 +3,7 @@
 const { ethers, network, artifacts } = require('hardhat');
 const fs = require('node:fs');
 const path = require('node:path');
+const { savedIssuers, grantLocalIssuer } = require('./localIssuers.js');
 
 const DEMO_GATE = {
   id: 1,
@@ -30,6 +31,12 @@ async function main() {
   await (await gate.setGate(DEMO_GATE.id, DEMO_GATE.name, DEMO_GATE.minLevel, DEMO_GATE.groupId, DEMO_GATE.passDuration, true)).wait();
 
   const { chainId } = await ethers.provider.getNetwork();
+  if (network.name === 'localhost') {
+    for (const address of savedIssuers()) {
+      await grantLocalIssuer(gate, deployer, address);
+      console.log(`Local issuer        ${address}`);
+    }
+  }
   const out = {
     network: network.name,
     chainId: Number(chainId),

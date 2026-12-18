@@ -312,7 +312,7 @@ function RadioCard({ selected, onSelect, disabled, children }) {
       className={cx(
         'flex w-full items-start gap-4 rounded-xl border p-5 text-left transition-all duration-200',
         selected
-          ? 'border-violet-500/60 bg-violet-500/[0.07] shadow-[0_0_0_3px_rgb(139_108_255/0.12)]'
+          ? 'border-violet-500/60 bg-violet-500/[0.07]'
           : 'border-line bg-white hover:border-line-strong',
         disabled && 'cursor-not-allowed opacity-50 hover:border-line',
       )}
@@ -441,7 +441,6 @@ function CredentialStep({ gate, route, groups, credId, setCredId, mode, setMode,
               <Button size="sm" variant="secondary" onClick={wallet.fixNetwork}>Switch network</Button>
             ) : null}
           </div>
-          {wallet.error && <Notice tone="bad" className="mt-3">{wallet.error.message}</Notice>}
         </div>
 
         <Actions>
