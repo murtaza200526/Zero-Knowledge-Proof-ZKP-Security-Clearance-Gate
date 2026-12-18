@@ -91,7 +91,7 @@ export function AddMember() {
             )}
           </Field>
           <Field label="Expires" error={expiryError}>
-            {(id) => <input id={id} type="date" className="input [color-scheme:dark]" value={expiry} onChange={(e) => setExpiry(e.target.value)} />}
+            {(id) => <input id={id} type="date" className="input" value={expiry} onChange={(e) => setExpiry(e.target.value)} />}
           </Field>
           {error && <Notice tone="bad">{error}</Notice>}
           <div className="flex gap-3 pt-2">
