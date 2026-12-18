@@ -1,0 +1,97 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "env": {
+      "HARDHAT_DISABLE_TELEMETRY_PROMPT": "true"
+    }
+  },
+  "tasks": [
+    {
+      "label": "1 Blockchain",
+      "type": "shell",
+      "command": "npm run chain",
+      "detail": "Local Hardhat chain on port 8545",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "isBackground": true
+    },
+    {
+      "label": "2 Deploy contract",
+      "type": "shell",
+      "command": "npm run deploy:local",
+      "detail": "Verifiers and ClearanceGate",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      }
+    },
+    {
+      "label": "3 Seed members",
+      "type": "shell",
+      "command": "npm run seed",
+      "detail": "Member list and its Merkle root",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      }
+    },
+    {
+      "label": "4 API server",
+      "type": "shell",
+      "command": "npm run server",
+      "detail": "Express API on port 4000",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "isBackground": true
+    },
+    {
+      "label": "5 Website",
+      "type": "shell",
+      "command": "npm run web",
+      "detail": "React app on http://localhost:5173",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "isBackground": true
+    },
+    {
+      "label": "6 Tests",
+      "type": "shell",
+      "command": "npm test",
+      "detail": "Circuits, contract, API and web",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      }
+    }
+  ]
+}

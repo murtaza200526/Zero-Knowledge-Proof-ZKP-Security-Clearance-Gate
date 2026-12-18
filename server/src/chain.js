@@ -74,6 +74,8 @@ export function createChain({ rpcUrl, deployment, relayerKey }) {
     address: deployment.address,
     chainId: deployment.chainId,
     deployBlock: deployment.deployBlock ?? 0,
+    // Changes on every deploy, unlike the address, which repeats after a local chain restart.
+    deploymentId: `${deployment.address}@${deployment.deployedAt ?? deployment.deployBlock ?? 0}`,
     relayerAddress: relayer.address,
 
     async ping() {

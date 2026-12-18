@@ -9,8 +9,10 @@ export function claimFor(route, gate, groups) {
 
 /** Imports AccessGranted events (e.g. from direct wallet submissions) into the log. */
 export async function syncChainLog({ db, chain, logger }) {
+  // Keyed by deployment: block numbers from an earlier chain say nothing about this one.
+  const cursor = `lastSyncedBlock:${chain.deploymentId}`;
   try {
-    const from = Number(db.getMeta('lastSyncedBlock') ?? chain.deployBlock);
+    const from = Number(db.getMeta(cursor) ?? chain.deployBlock);
     const { events, toBlock } = await chain.grantedEventsSince(from);
     if (events.length) {
       const gates = await chain.getGates();
@@ -20,7 +22,7 @@ export async function syncChainLog({ db, chain, logger }) {
         db.addLog({ createdAt: e.createdAt, gateId: e.gateId, route: e.route, claim: claimFor(e.route, gate, groups), nullifier: e.nullifier, result: 'granted', txHash: e.txHash, via: e.via });
       }
     }
-    db.setMeta('lastSyncedBlock', toBlock);
+    db.setMeta(cursor, toBlock);
   } catch (err) {
     logger.warn({ err: { message: err.message } }, 'could not sync access log from chain');
   }

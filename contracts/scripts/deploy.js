@@ -1,6 +1,10 @@
 // Deploys the two Groth16 verifiers and ClearanceGate, configures the demo
 // gate and writes deployments/<network>.json for the server and web app.
-const { ethers, network, artifacts } = require('hardhat');
+// "hardhat run" sets HARDHAT_NETWORK itself. deploy:local starts this file with
+// plain node, because the Hardhat launcher can crash while exiting on Windows
+// (a libuv assertion, after the deploy has finished) and report a false failure.
+process.env.HARDHAT_NETWORK ??= 'localhost';
+const { ethers, network, artifacts, run } = require('hardhat');
 const fs = require('node:fs');
 const path = require('node:path');
 const { savedIssuers, grantLocalIssuer } = require('./localIssuers.js');
@@ -14,6 +18,7 @@ const DEMO_GATE = {
 };
 
 async function main() {
+  await run('compile', { quiet: true });
   const [deployer] = await ethers.getSigners();
   console.log(`Deploying to ${network.name} as ${deployer.address}`);
 

@@ -17,6 +17,7 @@ import {
   toHex,
 } from '@zkgate/core';
 import { createApp } from '../src/app.js';
+import { syncChainLog } from '../src/accessLog.js';
 import { openDatabase } from '../src/db.js';
 import { createVerifier } from '../src/zk.js';
 import { createLogger } from '../src/logger.js';
@@ -255,4 +256,23 @@ test('relay is rate limited', async () => {
   for (let i = 0; i < 8; i++) last = await request(app).post('/api/relay').send({});
   assert.equal(last.status, 429);
   assert.equal(last.body.error.code, 'rate_limited');
+});
+
+test('the access log starts again from the deploy block when the chain is redeployed', async () => {
+  const asked = [];
+  const chainOf = (deploymentId, toBlock) => ({
+    deploymentId,
+    deployBlock: 3,
+    grantedEventsSince: async (from) => {
+      asked.push(from);
+      return { events: [], toBlock };
+    },
+  });
+  const fresh = openDatabase(':memory:');
+  const logger = createLogger('silent');
+  await syncChainLog({ db: fresh, chain: chainOf('first', 90), logger });
+  await syncChainLog({ db: fresh, chain: chainOf('first', 95), logger });
+  await syncChainLog({ db: fresh, chain: chainOf('second', 5), logger });
+  assert.deepEqual(asked, [3, 90, 3]);
+  fresh.close();
 });

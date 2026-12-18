@@ -91,7 +91,7 @@ npm test
 | zk-core | 8 | hashing, Merkle tree, requirement checks |
 | circuits | 8 | real proofs; low level, wrong group, expired, forged path, wrong secret, tampered signals |
 | contracts | 21 | real proofs on-chain; replay, front-running, stale epoch, unknown root, pause, revocation, no private data in events |
-| server | 12 | headers, CORS, validation, wallet sign-in, roles, forged proof, replay, archive access, rate limits |
+| server | 13 | headers, CORS, validation, wallet sign-in, roles, forged proof, replay, archive access, rate limits |
 | web | 9 | formatting, vault encryption, backup and restore |
 
 With the stack running, `npm run e2e` runs 19 end-to-end checks against the
