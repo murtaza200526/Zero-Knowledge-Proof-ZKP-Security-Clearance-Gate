@@ -96,6 +96,8 @@ npm test
 
 With the stack running, `npm run e2e` runs 19 end-to-end checks against the
 live chain and API, including both submission paths and revocation.
+It adds a few test members to the list. To run it against another stack, set
+`API_URL`, `RPC_URL` and `DEPLOYMENT_FILE` (the deployment JSON for that chain).
 
 ## Not implemented
 

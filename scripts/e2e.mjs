@@ -6,6 +6,8 @@
 //   npm run deploy:local && npm run seed
 //   npm run server       (terminal 2)
 //   npm run e2e
+//
+// API_URL, RPC_URL and DEPLOYMENT_FILE point it at another stack.
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
@@ -39,7 +41,7 @@ const provider = new JsonRpcProvider(RPC, 31337, { staticNetwork: true });
 const issuer = new Wallet(KEYS.issuer, provider);
 const alice = new Wallet(KEYS.alice, provider);
 const bob = new Wallet(KEYS.bob, provider);
-const deployment = JSON.parse(readFileSync(join(ROOT, 'contracts', 'deployments', 'localhost.json'), 'utf8'));
+const deployment = JSON.parse(readFileSync(process.env.DEPLOYMENT_FILE ?? join(ROOT, 'contracts', 'deployments', 'localhost.json'), 'utf8'));
 const gateContract = new Contract(deployment.address, deployment.abi, issuer);
 
 let passed = 0;
