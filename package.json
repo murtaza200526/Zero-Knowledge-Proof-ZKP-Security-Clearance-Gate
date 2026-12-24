@@ -20,7 +20,7 @@
     "deploy:local": "npm run deploy:local -w @zkgate/contracts",
     "issuer:add": "npm run issuer:add -w @zkgate/contracts --",
     "seed": "npm run seed -w @zkgate/server",
-    "server": "npm run dev -w @zkgate/server",
+    "server": "npm run start -w @zkgate/server",
     "web": "npm run dev -w @zkgate/web",
     "test": "npm run test -w @zkgate/core && npm run test -w @zkgate/circuits && npm run test -w @zkgate/contracts && npm run test -w @zkgate/server && npm run test -w @zkgate/web",
     "e2e": "node scripts/e2e.mjs"
