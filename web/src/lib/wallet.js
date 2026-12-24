@@ -13,10 +13,13 @@ export class WalletError extends Error {
 export const hasInjectedWallet = () => typeof window !== 'undefined' && !!window.ethereum;
 
 function explain(err) {
-  const code = err?.code ?? err?.info?.error?.code;
-  if (code === 4001 || code === 'ACTION_REJECTED') return new WalletError('rejected', 'You declined the request in your wallet.');
+  // ethers hides what the wallet said ("could not coalesce error"); its own code and text are one level down.
+  const inner = err?.error ?? err?.info?.error;
+  const code = inner?.code ?? err?.code;
+  if (code === 4001 || err?.code === 'ACTION_REJECTED') return new WalletError('rejected', 'You declined the request in your wallet.');
   if (code === -32002) return new WalletError('pending', 'Your wallet already has a request open. Check the MetaMask window.');
   if (code === 4902) return new WalletError('unknown-chain', 'Your wallet does not know this network yet.');
+  if (err?.code === 'UNKNOWN_ERROR' && inner?.message) return new WalletError('wallet', `MetaMask reported: ${inner.message}`);
   return new WalletError('wallet', err?.shortMessage ?? err?.message ?? 'The wallet reported an error.');
 }
 
