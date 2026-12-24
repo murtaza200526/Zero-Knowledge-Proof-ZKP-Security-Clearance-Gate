@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { signMessage } from '../lib/wallet.js';
 
 const ACCOUNT = '0x70997970C51812dc3A010C7d01b50e0d17dc79C8';
@@ -23,6 +23,9 @@ function wallet({ granted = false, onAsk = () => {} } = {}) {
   };
   return calls;
 }
+
+// signMessage loads ethers on first use, which can take seconds on a busy machine.
+beforeAll(() => import('ethers'), 60_000);
 
 afterEach(() => {
   delete window.ethereum;
