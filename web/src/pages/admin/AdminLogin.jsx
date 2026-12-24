@@ -44,6 +44,11 @@ export function AdminLogin() {
         </ul>
       </div>
       <div className="panel-focus self-start p-7">
+        {error && (
+          <Notice tone="bad" className="mb-5" title={error.code === 'not_issuer' ? 'Not an issuer' : 'Sign-in failed'}>
+            {error.message}
+          </Notice>
+        )}
         {!wallet.address ? (
           <>
             <h2 className="text-[17px] font-semibold">Connect your wallet</h2>
@@ -62,11 +67,6 @@ export function AdminLogin() {
           </>
         )}
         {status !== 'ready' && <Notice tone="warn" className="mt-4">The gate service is offline, so sign-in is unavailable.</Notice>}
-        {error && (
-          <Notice tone="bad" className="mt-4" title={error.code === 'not_issuer' ? 'Not an issuer' : 'Sign-in failed'}>
-            {error.message}
-          </Notice>
-        )}
       </div>
     </div>
   );

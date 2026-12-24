@@ -19,6 +19,7 @@ function explain(err) {
   if (code === 4001 || err?.code === 'ACTION_REJECTED') return new WalletError('rejected', 'You declined the request in your wallet.');
   if (code === -32002) return new WalletError('pending', 'Your wallet already has a request open. Check the MetaMask window.');
   if (code === 4902) return new WalletError('unknown-chain', 'Your wallet does not know this network yet.');
+  if (code === 4100) return new WalletError('unauthorized', 'MetaMask has not given this site your account on this network. Disconnect the site in MetaMask, then connect again.');
   if (err?.code === 'UNKNOWN_ERROR' && inner?.message) return new WalletError('wallet', `MetaMask reported: ${inner.message}`);
   return new WalletError('wallet', err?.shortMessage ?? err?.message ?? 'The wallet reported an error.');
 }
@@ -72,11 +73,29 @@ export async function switchNetwork({ chainId, rpcUrl, name }) {
 
 export async function signMessage(message) {
   try {
-    const signer = await (await getProvider()).getSigner();
-    return await signer.signMessage(message);
+    return await withNetworkAccess(async () => (await (await getProvider()).getSigner()).signMessage(message));
   } catch (err) {
     throw explain(err);
   }
+}
+
+/**
+ * MetaMask grants a site its account separately for each network. When the network
+ * was added after the first connect, the account can be missing there: the site still
+ * looks connected, but signing is refused with 4100. Ask once for this network, then retry.
+ */
+async function withNetworkAccess(run) {
+  try {
+    return await run();
+  } catch (err) {
+    if ((err?.error ?? err?.info?.error)?.code !== 4100) throw err;
+  }
+  const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+  await window.ethereum.request({
+    method: 'wallet_requestPermissions',
+    params: [{ eth_accounts: {}, 'endowment:permitted-chains': { caveats: [{ type: 'restrictNetworkSwitching', value: [chainId] }] } }],
+  });
+  return run();
 }
 
 export async function gateContract(address) {
